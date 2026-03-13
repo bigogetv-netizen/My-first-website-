@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Fun Facts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 60px 40px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .fact-box {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-left: 5px solid #667eea;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 30px 0;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .fact-text {
+            font-size: 1.2em;
+            color: #333;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: 600;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .secondary-btn {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .secondary-btn:hover {
+            background: #f5f7fa;
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .category {
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+        }
+
+        .stats {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #e0e0e0;
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+        }
+
+        .stat {
+            flex: 1;
+        }
+
+        .stat-number {
+            font-size: 1.8em;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 Fun Facts</h1>
+        
+        <div class="fact-box">
+            <div>
+                <p class="fact-text" id="factText">Click "Get New Fact" to discover something amazing!</p>
+                <p class="category" id="categoryText"></p>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button onclick="getRandomFact()">🎲 Get New Fact</button>
+            <button class="secondary-btn" onclick="shareFactOnTwitter()">🐦 Share</button>
+            <button class="secondary-btn" onclick="copyFactToClipboard()">📋 Copy</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number" id="factCount">0</div>
+                <div class="stat-label">Facts Viewed</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number" id="totalFacts">0</div>
+                <div class="stat-label">Total Facts</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const funFacts = [
+            { text: "Honey never spoils. Archaeologists have found 3000-year-old honey in Egyptian tombs that was still edible!", category: "Nature" },
+            { text: "Octopuses have three hearts. Two pump blood to the gills, while the third pumps it to the rest of the body.", category: "Animals" },
+            { text: "Bananas are berries, but strawberries aren't! Botanically speaking, bananas are berries and strawberries are aggregate fruits.", category: "Science" },
+            { text: "A day on Venus is longer than a year on Venus. Venus takes 243 Earth days to rotate once, but only 225 days to orbit the sun.", category: "Space" },
+            { text: "Wombats produce cube-shaped poop. This unique shape prevents the droppings from rolling away.", category: "Animals" },
+            { text: "The Great Wall of China is not visible from space with the naked eye, despite popular belief.", category: "History" },
+            { text: "Cleopatra lived closer to the invention of the iPhone than to the building of the Great Pyramid.", category: "History" },
+            { text: "A group of flamingos is called a 'flamboyance.' How fabulous!", category: "Animals" },
+            { text: "Honey bees communicate the location of food sources by doing a special dance called the 'waggle dance.'", category: "Animals" },
+            { text: "The Eiffel Tower can be 15 cm taller in summer due to thermal expansion of the iron.", category: "Science" },
+            { text: "Koalas sleep up to 22 hours a day to conserve energy since their diet is very low in nutrition.", category: "Animals" },
+            { text: "A mantis shrimp can see 16 types of color receptors. Humans can only see 3.", category: "Animals" },
+            { text: "Scotland's national animal is the unicorn. It has been their national animal since the 12th century!", category: "History" },
+            { text: "Sharks have been around longer than dinosaurs. They've existed for over 450 million years.", category: "Animals" },
+            { text: "A group of crows is called a 'murder.' A group of owls is called a 'parliament.'", category: "Animals" },
+            { text: "The smell of fresh cut grass is actually a plant's cry for help!", category: "Nature" },
+            { text: "Cats have a special collarbone that allows them to squeeze through tight spaces.", category: "Animals" },
+            { text: "Butterflies taste with their feet. They have taste receptors on their legs.", category: "Animals" },
+            { text: "The inventor of the Frisbee was turned into a Frisbee after death - his ashes were put inside one!", category: "History" },
+            { text: "A group of pandas is called an 'embarrassment.' A group of porcupines is called a 'prickle.'", category: "Animals" },
+            { text: "The fingerprints of koalas are so similar to humans that they could confuse crime scene investigators.", category: "Animals" },
+            { text: "Starfish don't have brains, but they have a complex nervous system.", category: "Animals" },
+            { text: "Polar bears have black skin under their white fur. The fur is actually transparent!", category: "Animals" },
+            { text: "A cockroach can live for a week without its head!", category: "Animals" },
+            { text: "Sloths only defecate once a week and lose up to 30% of their body weight when they do.", category: "Animals" }
+        ];
+
+        let viewedCount = 0;
+        let currentFact = null;
+
+        function getRandomFact() {
+            currentFact = funFacts[Math.floor(Math.random() * funFacts.length)];
+            document.getElementById('factText').textContent = currentFact.text;
+            document.getElementById('categoryText').textContent = `📚 Category: ${currentFact.category}`;
+            viewedCount++;
+            document.getElementById('factCount').textContent = viewedCount;
+        }
+
+        function shareFactOnTwitter() {
+            if (!currentFact) {
+                alert('Get a fact first!');
+                return;
+            }
+            const text = encodeURIComponent(`Did you know? ${currentFact.text} 🎉`);
+            window.open(`https://twitter.com/intent/tweet?text=${text}`, '_blank');
+        }
+
+        function copyFactToClipboard() {
+            if (!currentFact) {
+                alert('Get a fact first!');
+                return;
+            }
+            navigator.clipboard.writeText(currentFact.text).then(() => {
+                alert('Fact copied to clipboard!');
+            });
+        }
+
+        // Initialize
+        document.getElementById('totalFacts').textContent = funFacts.length;
+        getRandomFact();
+    </script>
+</body>
+</html>
